@@ -39,9 +39,13 @@ The canonical multi-MCP demo flows Contacts + Calendar:
 5. CalendarMcp requires consent → launcher's `ConsentPromptCard`
    appears with the per-arg readout.
 6. User taps *Once* → service tries to write. First time,
-   `WRITE_CALENDAR` isn't held → `PermissionRequestActivity` pops
-   the runtime permission dialog (or the launcher's *Open settings*
-   CTA if Android 15 BAL blocks).
+   `WRITE_CALENDAR` isn't held → service returns
+   `{"error":"needs_permission"}` in ~5 ms; the launcher's
+   *Open settings* card surfaces (v0.5.1: framework
+   short-circuits the chain so this card stays as the final chat
+   element). The PendingIntent-proxied grant flow — tap Allow and
+   chain directly to the runtime grant without leaving the launcher
+   — is the v0.6 item.
 7. Event created, final assistant turn summarizes.
 
 Both tool cards accumulate in the chat (v0.5 conversation-history
