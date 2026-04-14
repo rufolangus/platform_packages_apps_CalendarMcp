@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.calendar.mcp"
+    android:versionCode="100"
+    android:versionName="1.0.0">
+
+    <!--
+      READ_CALENDAR auto-granted via default-permissions-aaosp.xml so
+      list_events / find_free_time work on first boot (read-side is
+      trivially safe). WRITE_CALENDAR is deliberately NOT default-
+      granted — the first create_event call exercises the same
+      two-layer consent flow as ContactsMcp's add_contact: HITL tool
+      consent from the launcher, then the Android runtime permission
+      dialog (via PermissionRequestActivity), or the launcher's
+      "Open settings" fallback if BAL blocks the activity start.
+    -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <application android:label="@string/app_name">
+
+        <!-- Translucent activity hosting requestPermissions when the
+             service needs a dangerous perm it doesn't yet hold. -->
+        <activity
+            android:name=".PermissionRequestActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:noHistory="true" />
+
+        <service
+            android:name=".CalendarMcpService"
+            android:permission="android.permission.BIND_LLM_MCP_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.llm.MCP_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <mcp-server
+            android:name=".CalendarMcpService"
+            android:description="@string/mcp_description"
+            android:permission="android.permission.BIND_LLM_MCP_SERVICE">
+
+            <tool android:name="list_events"
+                  android:description="@string/tool_list_desc">
+                <input android:name="range"
+                       android:description="@string/input_range_desc" />
+            </tool>
+
+            <tool android:name="find_free_time"
+                  android:description="@string/tool_free_desc">
+                <input android:name="duration_minutes"
+                       android:description="@string/input_duration_desc" />
+            </tool>
+
+            <tool android:name="create_event"
+                  android:description="@string/tool_create_desc"
+                  android:mcpRequiresConfirmation="true">
+                <input android:name="title"
+                       android:mcpRequired="true"
+                       android:description="@string/input_title_desc" />
+                <input android:name="start"
+                       android:mcpRequired="true"
+                       android:description="@string/input_start_desc" />
+                <input android:name="end"
+                       android:description="@string/input_end_desc" />
+                <input android:name="description"
+                       android:description="@string/input_edesc_desc" />
+            </tool>
+
+        </mcp-server>
+
+    </application>
+</manifest>

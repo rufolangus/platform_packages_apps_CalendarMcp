@@ -1,0 +1,8 @@
+# Soong + AOSP build artifacts
+/out/
+/.ninja_deps
+/.ninja_log
+# Editor detritus
+*.swp
+*~
+.DS_Store

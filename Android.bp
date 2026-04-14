@@ -1,0 +1,31 @@
+//
+// Copyright (C) 2024 The AAOSP Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "CalendarMcp",
+
+    srcs: ["src/**/*.java"],
+
+    resource_dirs: ["res"],
+
+    manifest: "AndroidManifest.xml",
+
+    // platform_apis so android.llm.IMcpToolProvider (a @hide internal
+    // binder interface) resolves at compile time. Matches ContactsMcp.
+    privileged: true,
+    system_ext_specific: true,
+    platform_apis: true,
+    certificate: "platform",
+
+    optimize: {
+        enabled: false,
+    },
+}

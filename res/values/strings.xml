@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calendar MCP</string>
+    <string name="mcp_description">Read upcoming events and create new ones on this device\'s calendar</string>
+
+    <string name="tool_list_desc">List upcoming calendar events within a range (today, tomorrow, this week).</string>
+    <string name="tool_free_desc">Find the next free slot of a given duration (in minutes) in the user\'s calendar.</string>
+    <string name="tool_create_desc">Create a new calendar event with a title, start time, optional end time, and optional description.</string>
+
+    <string name="input_range_desc">Range to list: \"today\", \"tomorrow\", or \"week\" (default: today).</string>
+    <string name="input_duration_desc">Duration in minutes to find free time for (default: 30).</string>
+    <string name="input_title_desc">Event title, e.g. \"Dinner with Sarah\".</string>
+    <string name="input_start_desc">Start time in ISO-like local form: \"2026-04-15 19:00\" or relative: \"tomorrow 7pm\".</string>
+    <string name="input_end_desc">End time, same format as start. If omitted, defaults to start + 1 hour.</string>
+    <string name="input_edesc_desc">Optional event description / notes.</string>
+</resources>
