@@ -285,21 +285,18 @@ public class CalendarMcpService extends Service {
                 == PackageManager.PERMISSION_GRANTED;
     }
 
+    /**
+     * v0.5.1: mirror of ContactsMcp's fix. On Android 15, launching
+     * {@link PermissionRequestActivity} from this bound-service hits
+     * BAL and silently fails, stalling the service until the framework
+     * dispatcher's latch times out. Returning the structured error
+     * immediately lets the launcher's PermissionRequiredCard + Open
+     * Settings flow fire. PermissionRequestActivity stays in-tree as
+     * the v0.6 target for a PendingIntent-proxied request via the
+     * launcher.
+     */
     private String requestWriteCalendarOrError() {
-        PermissionRequestActivity.Gate gate = PermissionRequestActivity.newGate();
-        Intent i = new Intent(this, PermissionRequestActivity.class);
-        i.putExtra(PermissionRequestActivity.EXTRA_PERMISSION,
-                Manifest.permission.WRITE_CALENDAR);
-        i.putExtra(PermissionRequestActivity.EXTRA_GATE_ID, gate.id);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try {
-            startActivity(i);
-        } catch (Exception e) {
-            Log.w(TAG, "BAL blocked for permission request: " + e);
-            return needsPermissionError(Manifest.permission.WRITE_CALENDAR);
-        }
-        boolean granted = gate.await(30, java.util.concurrent.TimeUnit.SECONDS);
-        if (granted && hasWriteCalendar()) return null;
+        if (hasWriteCalendar()) return null;
         return needsPermissionError(Manifest.permission.WRITE_CALENDAR);
     }
 
